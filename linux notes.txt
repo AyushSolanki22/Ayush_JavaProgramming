@@ -82,5 +82,6 @@ java ./ : Force normal filename autocompletion (unlike in windows, linux vscode 
 3. gnome-system-monitor --> task manager/system monitor
 4. htop --> advanced process viewer
 5. baobab - Disk usage analyzer
+du-sh --> disk usage of the folder
 6. gnome-disks --> disk utility
 7. wmctrl --> windows manager
