@@ -1,0 +1,99 @@
+class Solution {
+    public int countSquares(int[][] matrix) {
+        int m=matrix.length-1; 
+        int n=matrix[0].length-1; 
+
+        int count=0;
+        for(int i=0; i<=m; ++i){
+            for(int j=0; j<=n; ++j){
+                if(matrix[i][j]!=0) {
+                    if(i!=0 && j!=0){
+                        int addEle=Math.min(matrix[i-1][j], Math.min(matrix[i][j-1], matrix[i-1][j-1])); 
+                        matrix[i][j]+=addEle; 
+                    }
+                    count+=matrix[i][j]; 
+                }
+                else continue;
+            }
+        }
+
+        return count;
+    }
+}
+
+
+// Problem: Count Square Submatrices with All Ones
+// Approach: Dynamic Programming (In-place Tabulation)
+
+
+// GOAL:
+// Count all square submatrices containing only 1s.
+
+// CORE INTUITION:
+// Treat every cell as the bottom-right corner of a square.
+// Calculate how many different-sized all-ones squares
+// can end at that particular cell.
+
+
+// SPACE OPTIMIZATION:
+// Instead of creating a separate DP matrix,
+// use the original input matrix itself as the DP table.
+// Update each cell with its DP value.
+
+
+// DP STATE:
+// matrix[i][j] = Size of the largest all-ones square
+//                whose bottom-right corner is at (i,j).
+
+
+// CASE 1: CURRENT CELL IS 0:
+// No all-ones square can end at this cell.
+// Keep its value as 0.
+
+// CASE 2: FIRST ROW OR FIRST COLUMN:
+// No space is available above or to the left
+// to extend a larger square.
+// If current cell is 1, only a 1x1 square is possible.
+// Keep its value as 1.
+
+// CASE 3: INTERNAL CELL WITH VALUE 1:
+// Check three neighbouring DP cells.
+
+// TOP:
+// matrix[i-1][j] tells the largest square supported above.
+
+// LEFT:
+// matrix[i][j-1] tells the largest square supported on the left.
+
+// TOP-LEFT DIAGONAL:
+// matrix[i-1][j-1] tells the largest square supported diagonally.
+
+// WHY TAKE MINIMUM?
+// A bigger square requires all three neighbouring regions
+// to support the required smaller square.
+// The smallest neighbour limits the maximum possible extension.
+
+// WHY ADD TO CURRENT CELL?
+// Current cell is also 1, so it extends the supported square
+// by one row and one column.
+
+// IN-PLACE RECURRENCE:
+// matrix[i][j] += min(top, left, diagonal);
+
+// WHY IN-PLACE DP WORKS?
+// We traverse row-wise from top to bottom and left to right.
+// Therefore, top, left and diagonal cells are already updated
+// with their DP values when we process the current cell.
+// No separate DP matrix is required.
+
+// COUNTING:
+// If matrix[i][j] = k, this cell contributes k squares:
+// 1x1, 2x2, ..., kxk.
+// Add the updated cell value to count.
+
+// FINAL ANSWER:
+// Sum of all updated matrix values.
+
+// TIME COMPLEXITY: O(n*m)
+// AUXILIARY SPACE COMPLEXITY: O(1)
+// NOTE: Original input matrix gets modified.

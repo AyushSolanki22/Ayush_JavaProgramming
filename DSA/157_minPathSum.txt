@@ -102,7 +102,7 @@ class Solution {
 
 //intialisation : dp[i][j] will contain the minSum to reach to there from start (0, 0)
 
-//filling first row, second row is very simple ,,,, 
+//filling first row, first col is very simple ,,,, 
 //filling middle elements will be grid[i][j]+ Math.min(left, upper) elements
 
 class Solution {

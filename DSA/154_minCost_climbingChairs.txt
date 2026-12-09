@@ -59,7 +59,7 @@ class Solution {
     //in tabulation method, we will have diff meaning
     //ith stair tk aane ki min cost kitni hai -- core concept, isme ith cost included hai 
 
-    //dp[i] will store minCost upto that stair including that chair
+    //dp[i] will store minCost upto that stair including that stair
     //ans will be min of last stair or last second stair 
     //(as after that it will make jump to top stair (cost=0))
     

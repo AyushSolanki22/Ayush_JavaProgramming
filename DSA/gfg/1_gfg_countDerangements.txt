@@ -1,0 +1,126 @@
+//A derangement is a permutation in which no element stays at its original position.
+
+//umbrella story --> n log apna apna umbrella laaye the, now how many ways are there that ki all n people got different umbrellas (not their's)
+
+
+
+class Solution {
+    public int derangeCount(int n) { // Returns derangements of n elements
+        int[] dp = new int[n + 1]; // dp[i] stores derangements of i elements
+
+        dp[0] = 1; // One way to arrange zero elements: do nothing
+        dp[1] = 0; // One element cannot move away from its original position
+
+        for (int i = 2; i <= n; i++) { // Calculate answers from smaller to larger
+            dp[i] = (i - 1) * (dp[i - 1] + dp[i - 2]); // Apply the derangement recurrence
+        }
+
+        return dp[n]; // Return the number of derangements of n elements
+    }
+}
+
+
+
+
+
+
+// Problem: Count Derangements
+// Approach: Recursion / Dynamic Programming
+
+// GOAL:
+// Count permutations in which no element appears at its original position.
+
+// DP STATE:
+// D(n) = Number of derangements possible using n elements.
+
+// CORE IDEA:
+// Focus on element 1.
+// Element 1 cannot be placed at position 1.
+// Therefore, it has exactly n-1 possible positions.
+
+// Let element 1 be placed at position k.
+// Now position k is occupied by element 1.
+// Element k cannot be placed at position k anymore.
+
+// CASE 1: ELEMENT k GOES TO POSITION 1:
+
+// Element 1 is at position k.
+// Element k is at position 1.
+// Thus, elements 1 and k have swapped positions.
+// Both elements are now correctly placed away from their original positions.
+// We are left with n-2 elements.
+// These remaining elements must form a derangement.
+// Ways = D(n-2).
+
+// CASE 2: ELEMENT k DOES NOT GO TO POSITION 1:
+
+// Element 1 is already placed at position k.
+// Remove element 1 and its occupied position k.
+// Remaining elements = 2, 3, ..., n.
+// Remaining positions = 1, 2, ..., n (excluding k).
+// Notice that the remaining element and position labels do not match.
+
+// RECOUNTING TRICK / RENAMING POSITIONS:
+
+// Rename the remaining original position 1 as position k.
+// Now the remaining positions become:
+// 2, 3, ..., n.
+// These labels match the remaining elements.
+
+// Why is the new arrangement still a derangement?
+
+// Elements 3 to n cannot occupy their own original positions,
+// because they were already part of a valid derangement.
+
+// Element k cannot occupy its original position k,
+// because that position was occupied by element 1.
+
+// After renaming, position 1 becomes position k.
+// But in this case, element k was NOT in original position 1.
+// Therefore, element k cannot occupy its new position k either.
+
+// Hence, every remaining element is still away from its
+// corresponding position in the smaller problem.
+
+// The remaining problem is now a derangement of n-1 elements.
+// Ways = D(n-1).
+
+// WHY THE RECOUNTING TRICK WORKS:
+// We are not changing the actual arrangements.
+// We are only renaming the remaining positions.
+// Every original arrangement in Case 2 maps to exactly
+// one derangement of n-1 elements, and vice versa.
+
+
+// COMBINE BOTH CASES:
+
+// For one chosen position k:
+// Case 1 gives D(n-2) arrangements.
+// Case 2 gives D(n-1) arrangements.
+
+// Total for one choice of k:
+// D(n-1) + D(n-2).
+
+// WHY MULTIPLY BY (n-1)?
+// Element 1 can be placed in any of the remaining n-1 positions.
+// Each choice gives the same two cases.
+
+// RECURRENCE:
+// D(n) = (n-1) * [D(n-1) + D(n-2)]
+
+// BASE CASES:
+// D(0) = 1  // One way to arrange zero elements: do nothing.
+// D(1) = 0  // One element cannot move from its original position.
+
+// FINAL ANSWER:
+// D(n)
+
+// TABULATION:
+// Calculate answers from i = 2 to n.
+
+// SPACE OPTIMIZATION:
+// Only D(i-1) and D(i-2) are needed.
+// Maintain these two previous results instead of an entire DP array.
+
+// TIME COMPLEXITY: O(n)
+// SPACE COMPLEXITY: O(1) with space optimization. 

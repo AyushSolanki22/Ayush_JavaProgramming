@@ -1,0 +1,117 @@
+//Approach 1 : Simple Recursion ---  time limit reached 
+
+class Solution {
+    public int knapsack(int W, int val[], int wt[]) {
+        //to obtain the maximum total value, considering weights,,,,, ((to maximise value))
+        
+        return helper(0, W, val, wt);
+    }
+    
+    public int helper(int i, int w, int[] val, int[] wt){
+        
+        // Invalid combination
+        if(w < 0) return Integer.MIN_VALUE;
+        
+        if(i==val.length) return 0;   //valid ans
+        
+        int pick=val[i]+helper(i+1, capacity-wt[i], val, wt);
+        int skip=helper(i+1, capacity, val, wt);
+        return Math.max(pick, skip);
+    }
+}
+
+
+
+
+// Problem: 0/1 Knapsack
+// Approach: Recursion (Pick / Not Pick)
+
+// GOAL:
+// Maximize the total value of selected items
+// without exceeding the bag's weight capacity.
+
+// 0/1 KNAPSACK:
+// 0 = Do not take the item.
+// 1 = Take the item.
+// Each item can be selected at most once.
+
+// GREEDY DOES NOT WORK:
+// Selecting items based on the highest value-to-weight ratio
+// does not guarantee the maximum overall value.
+// A combination of items may produce a better result.
+
+// CORE INTUITION:
+// At every item, we have exactly two choices:
+// 1. Pick the current item.
+// 2. Skip the current item.
+// Explore both possibilities and choose the maximum value.
+
+// RECURSIVE FUNCTION:
+// helper(i, w) = Maximum value obtainable using items
+//                from index i onwards with w capacity remaining.
+
+// PARAMETERS:
+// i = Index of the current item.
+// w = Remaining capacity of the bag.
+// val[] = Values of all items.
+// wt[] = Weights of all items.
+
+// BASE CASE 1: NO ITEMS LEFT:
+// if(i == val.length)
+// All items have been considered.
+// No further item is available to collect.
+// Therefore, no additional value can be obtained.
+// Return 0.
+
+// BASE CASE 2: INVALID CAPACITY (ALTERNATIVE):
+// if(w < 0)
+// The selected items have exceeded the bag capacity.
+// This combination is invalid.
+// Return Integer.MIN_VALUE to reject this combination.
+// NOTE: Check this before adding values to avoid
+// invalid combinations and integer-overflow issues.
+
+// CHOICE 1: PICK CURRENT ITEM:
+// Take the current item and add its value.
+// Remaining capacity decreases by its weight.
+// Move to the next index (i+1).
+
+// pick = val[i] + helper(i+1, w-wt[i])
+
+// WHY i+1?
+// This is 0/1 Knapsack.
+// An item can be selected only once.
+// Therefore, after picking it, move to the next item.
+
+// CHOICE 2: SKIP CURRENT ITEM:
+// Do not take the current item.
+// Remaining capacity stays unchanged.
+// Move to the next index (i+1).
+
+// skip = helper(i+1, w)
+
+// WHY i+1?
+// Whether we pick or skip the current item,
+// we must move forward to consider the next item.
+
+// FINAL DECISION:
+// Both choices represent possible combinations.
+// Select the one that gives maximum total value.
+
+// return max(pick, skip)
+
+// RECURSIVE RELATION:
+// helper(i,w) = max(
+//     val[i] + helper(i+1, w-wt[i]),  // Pick (if it fits)
+//     helper(i+1, w)                 // Skip
+// )
+
+// WHY EXPLORE BOTH CHOICES?
+// The locally attractive choice may not give the globally
+// maximum value.
+// Exploring both choices ensures all valid combinations
+// are considered.
+
+// TIME COMPLEXITY: O(2^n)
+// RECURSION SPACE: O(n)
+// NOTE: Memoization / Tabulation can optimize repeated states.

@@ -51,7 +51,7 @@ class Solution {
 
 
 
-//Second solution : using recursion+Memorisation 
+//Second solution : using recursion + Memorisation 
 
 
 class Solution {
@@ -117,7 +117,7 @@ class Solution {
 //Third Solution : using Tabulation method 
 
 
-//we will create array of m*n size,,,  dp[i][j] is storing no. of paths from 0, 0 (start) to  i, j
+//we will create dp array of m*n size,,,  dp[i][j] is storing no. of paths from 0, 0 (start) to  i, j
 
 //first row, first col all cells will be storing 1 only 
 //we will do nothing, just add left & top element to put in dp[i][j]    ((except the first row & first column))
@@ -302,6 +302,63 @@ class Solution {
 
 // TIME COMPLEXITY: O(min(m-1, n-1))
 // SPACE COMPLEXITY: O(1)
+
+
+/*
+    WHY COMBINATION AND NOT PERMUTATION?
+
+    IMPORTANT OBSERVATION:
+    Order DOES matter in the final path.
+
+    For example:
+    DR != RD
+
+    They represent two different paths.
+
+    However, Down movements (D) are identical to each other,
+    and Right movements (R) are identical to each other.
+
+    If we use ordinary permutation of all movements,
+    identical movements will be counted multiple times.
+
+    Example:
+    D1 D2 R1 R2 R3
+    D2 D1 R1 R2 R3
+
+    Both represent the same path: DDRRR.
+
+    Therefore, we cannot treat every movement as distinct.
+
+    WHY COMBINATION?
+    Every path contains:
+    - (m-1) Down movements.
+    - (n-1) Right movements.
+
+    We select (m-1) positions out of N total positions
+    for Down movements.
+
+    The remaining positions automatically become
+    Right movements.
+
+    Each different selection of positions produces
+    exactly one different path.
+
+    Hence:
+    Answer = C(N, m-1)
+
+    Where N = m+n-2.
+
+    IMPORTANT:
+    Combination does NOT ignore the order of the path.
+    It simply avoids duplicate counting of identical
+    movements while preserving their positions.
+
+    EQUIVALENT PERMUTATION FORM:
+    N! / ((m-1)! * (n-1)!)
+
+    Both approaches give the same answer.
+*/ 
+
 
 
 

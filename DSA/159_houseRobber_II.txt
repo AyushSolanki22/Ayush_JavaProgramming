@@ -6,7 +6,7 @@ class Solution {
         // Edge case: Only one house exists.
         if (n == 1) return nums[0];
 
-        // CASE 1: Exclude the last house.
+        // CASE 1: Exclude the last house. (as we cannot simultaenously rob first house and last house ,, so we are calculating both possiblities differently and either possibility become the original houseRobber)
         int firstHouse = robI(nums, 0, n - 2);
 
         // CASE 2: Exclude the first house.
