@@ -1,0 +1,87 @@
+//unbounded knapsack -- unlimited supply of each item
+
+class Solution {
+    public int knapSack(int val[], int wt[], int W) {
+        int n = val.length;
+
+        // Initially, no state has been calculated.
+        int[][] dp = new int[n][W + 1];
+
+        // -1 indicates an uncomputed state.
+        for(int i = 0; i < n; i++) {
+            Arrays.fill(dp[i], -1);
+        }
+
+        return helper(0, W, val, wt, dp);
+        
+    }
+    
+    public int helper(int i, int w, int[] val,int[] wt, int[][] dp) {
+
+            // No items left to consider.
+            if(i == val.length) return 0;
+
+
+            // Already calculated this state.
+            if(dp[i][w] != -1) return dp[i][w];
+
+            // Option 1: Skip current item.
+            int skip = helper(i + 1, w, val, wt, dp);
+
+            // Option 2: Pick current item, if it fits.
+            int pick = 0;
+            if(wt[i] <= w) {
+                pick = val[i] + helper(i, w - wt[i], val, wt, dp);
+            }
+
+            // Store and return the maximum value.
+            return dp[i][w] = Math.max(pick, skip);
+        }
+}
+
+
+/*
+UNBOUNDED KNAPSACK - MEMOIZATION
+
+GOAL:
+Maximize total value without exceeding bag capacity.
+Each item has an unlimited supply.
+
+DP STATE:
+helper(i, w) = Maximum value obtainable using items
+               from index i onwards with capacity w.
+
+TWO CHOICES:
+
+1. SKIP:
+   Don't take current item.
+   Move to next item.
+   Capacity remains unchanged.
+
+   skip = helper(i + 1, w);
+
+2. PICK:
+   Take current item.
+   Gain its value and reduce capacity.
+   Since supply is unlimited, we can pick it again.
+   Therefore, STAY AT THE SAME INDEX.
+
+   pick = val[i] + helper(i, w - wt[i]);
+
+RECURRENCE:
+dp[i][w] = max(pick, skip)
+
+BASE CASE:
+if(i == n) return 0;
+
+WHY STAY AT SAME INDEX WHEN PICKING?
+Because picking an item does not remove it from availability.
+We can choose it again if capacity permits.
+
+WHY i+1 WHEN SKIPPING?
+Because we have decided not to use this item at all,
+so we move forward to the next item.
+
+TC: O(n * W)
+SC: O(n * W) DP + recursion stack
+*/
