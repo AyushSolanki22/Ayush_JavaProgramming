@@ -813,5 +813,10 @@ Posted 1 on leetcode - non overlapping intervals
 gfg - countDerangements, friendsPairing
 
 @9 Dec 
-Completed 1 hr 17 mins' of DP 01 
+Completed 1 hr 17 mins' of DP 02
 Completed 1 on leetcode - Count Square Submatrices with all ones    
+
+@10 Dec
+Full understanding of 0/1 knapsack solution approaches (3 approaches), Completed 28 mins' of DP 02
+Completed 1 on leetcode - coin change
+gfg - 01_knapsack (3 approaches), unbounded Knapsack
