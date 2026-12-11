@@ -1,0 +1,84 @@
+//Approach 1 : my approach (using global variable and approaching each terms' diff choices)
+
+class Solution {
+    static int ways;
+    public int findTargetSumWays(int[] nums, int target) {
+        ways=0;
+        helper(0, nums, target);
+        return ways;
+    }
+
+    public void helper(int i, int arr[], int target){
+        if(i==arr.length){
+            if(target==0) {
+                ways++;
+            }
+            return;
+        }
+
+        helper(i+1, arr, target-arr[i]);   //positive term
+
+        helper(i+1, arr, target+arr[i]);  //negative term
+    }
+}
+
+
+
+
+//Approach 2 : recursive code without global variable : standard recursion
+
+class Solution {
+    public int findTargetSumWays(int[] nums, int target) {
+        return helper(0, nums, target);
+    }
+
+    public int helper(int i, int arr[], int target){
+        if(i==arr.length){ 
+            if(target==0) return 1;
+            else return 0;
+        }
+
+        int add=helper(i+1, arr, target-arr[i]);   //positive term
+
+        int sub=helper(i+1, arr, target+arr[i]);  //negative term
+
+        return add+sub;
+    }
+}
+
+
+
+//Approach 3 : Memorisation (using DP)
+
+
+//for dp --> here , applying dp is difficult as we don;t know as target can be like very negative or can be very positive depending,,, so how to store ans on 2D array.....     (((as target --> target to target-arrayAbsSum  ,,,, sum --> -arrayAbsSum to arrayAbsSum)))
+
+//farzi indexing ----- sum => 0 to 2*arrayAbsSum
+
+
+class Solution {
+    static int absSum;
+    public int findTargetSumWays(int[] nums, int target) {
+        absSum=0; 
+        for(int ele:nums) absSum+=ele;
+        int dp[][]=new int[nums.length][2*absSum+1];   //i from 0 to n-1 && sum - 0 to 2*absSum
+        return helper(0, nums,0, target, dp);
+    }
+
+    public int helper(int i, int arr[], int sum, int target, int dp[][]){
+        if(i==arr.length){ 
+            if(sum==target) return 1;
+            else return 0;
+        }
+        // if(dp[i][sum]!=0) return dp[i][sum];   //can't have this as sum can be negative
+
+        if(dp[i][sum+absSum]!=0) return dp[i][sum+absSum];   //returning ans (possible ways)
+        //this adding is offset adding to make the sum index being positive (fake indexing)
+
+        int add=helper(i+1, arr, sum+arr[i], target, dp);   //positive term
+
+        int sub=helper(i+1, arr, sum-arr[i], target, dp);  //negative term
+
+        return dp[i][sum+absSum]=add+sub;
+    }
+}

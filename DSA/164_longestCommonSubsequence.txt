@@ -1,0 +1,103 @@
+class Solution {
+    public int longestCommonSubsequence(String text1, String text2) {  //LCS
+        //we will take i,j at last of both strings,,,,, at every point of time, we will see at i,j or move to 2 cases (move i to i-1, keeping j same && move j to j-1, keeping i the same)
+
+        int m=text1.length(), n=text2.length();
+        int dp[][]=new int[m][n];
+        for(int row[]: dp){
+            Arrays.fill(row, -1);
+        }
+        return LCS(m-1, n-1, new StringBuilder(text1), new StringBuilder(text2), dp);
+    }
+
+    //i-> m-1 to 0,,, j-> n-1 to 0
+    public int LCS(int i, int j, StringBuilder s1, StringBuilder s2, int dp[][]){
+        if(i<0 || j<0) return 0;   //there is nothing in common
+
+        if(dp[i][j]!=-1) return dp[i][j];
+
+        if(s1.charAt(i)==s2.charAt(j))  return 1+LCS(i-1, j-1, s1, s2, dp);
+        else return dp[i][j]=Math.max(LCS(i-1, j, s1, s2, dp), LCS(i, j-1, s1, s2, dp));
+    }
+}
+
+
+
+
+/*
+PROBLEM: Longest Common Subsequence (LCS)
+APPROACH: Recursion + Memoization (Top-Down DP)
+
+GOAL:
+Find the maximum length of a subsequence common to both strings.
+Characters must maintain their relative order, but need not be adjacent.
+
+STATE:
+LCS(i,j) =
+Length of the LCS between:
+s1[0...i] and s2[0...j].
+
+START:
+i = m-1, j = n-1
+Start comparing from the last characters.
+
+BASE CASE:
+if(i < 0 || j < 0) return 0;
+
+WHY?
+If either string has no characters remaining,
+there can be no more common characters.
+
+DECISIONS:
+
+1. IF CHARACTERS MATCH:
+
+   if(s1.charAt(i) == s2.charAt(j))
+
+   Both characters contribute to LCS.
+
+   Answer = 1 + LCS(i-1, j-1)
+
+   WHY?
+   We found one common character.
+   Move both pointers backwards.
+
+2. IF CHARACTERS DON'T MATCH:
+
+   Explore two possibilities:
+
+   A. Remove last character from s1:
+      LCS(i-1, j)
+
+   B. Remove last character from s2:
+      LCS(i, j-1)
+
+   Answer = max(A, B)
+
+   WHY?
+   We don't know which character to skip.
+   Explore both possibilities and keep the longer result.
+
+DP:
+dp[i][j] stores the answer for state (i,j).
+
+MEMOIZATION:
+If dp[i][j] != -1:
+    Return the already calculated answer.
+
+RECURRENCE:
+
+If s1[i] == s2[j]:
+    dp[i][j] = 1 + dp[i-1][j-1] (conceptually)
+
+Otherwise:
+    dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+TIME COMPLEXITY: O(m*n)
+DP SPACE: O(m*n)
+RECURSION STACK: O(m+n) maximum.
+
+IMPORTANT:
+Matching -> move BOTH pointers.
+Not matching -> explore BOTH choices and take MAX.
+*/
