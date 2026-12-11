@@ -393,6 +393,8 @@ Recursion Identification, Tower of Hanoi program
 160. nth_Tribonacci_Number
 161. countSquareSubmatrices_withall1s
 162. coinChange
+163. targetSum
+164. longestCommonSubsequence
 
 
 
