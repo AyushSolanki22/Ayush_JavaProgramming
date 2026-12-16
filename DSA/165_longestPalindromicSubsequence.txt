@@ -1,0 +1,92 @@
+//My Approach (correct but logically not correct -- it runs the i, j fully through the string but it is not needed somewhat)
+
+class Solution {
+    public int longestPalindromeSubseq(String s) {
+        int dp[][]=new int[s.length()][s.length()];
+        for(int row[] : dp){
+            Arrays.fill(row, -1);
+        }
+        return LPS(s, 0, s.length()-1, dp);
+    }
+
+    public int LPS(String s, int i, int j, int dp[][]){
+         if(i>=s.length() || j<0) return 0;
+
+        if(dp[i][j]!=-1) return dp[i][j];
+
+        if(s.charAt(i)==s.charAt(j)) return 1+LPS(s, i+1, j-1, dp);
+        else return dp[i][j]=Math.max(LPS(s, i, j-1, dp), LPS(s, i+1, j, dp));
+    }
+}
+
+
+//2nd approach : (more logical approach -- base case lasting to i>j and also counting +2 if characters macthes basically)
+
+
+class Solution {
+    public int longestPalindromeSubseq(String s) {
+        int dp[][]=new int[s.length()][s.length()];
+        for(int row[] : dp){
+            Arrays.fill(row, -1);
+        }
+        return LPS(s, 0, s.length()-1, dp);
+    }
+
+    public int LPS(String s, int i, int j, int dp[][]){
+         if(i>j) return 0; //When i > j, there are no characters left in the current substring.
+
+         if(i == j) return 1; //One character remains, and it is a palindrome.
+
+
+        if(dp[i][j]!=-1) return dp[i][j];
+
+        if(s.charAt(i)==s.charAt(j)) return 2+LPS(s, i+1, j-1, dp);
+        else return dp[i][j]=Math.max(LPS(s, i, j-1, dp), LPS(s, i+1, j, dp));
+    }
+}
+
+
+
+
+
+/*
+LPS(i,j) = Longest Palindromic Subsequence
+           in substring s[i...j].
+
+BASE CASE:
+if(i > j) return 0;
+if(i == j) return 1;
+
+CASE 1: First and last characters match.
+
+    if(s.charAt(i) == s.charAt(j))
+
+    Include BOTH characters.
+
+    LPS(i,j) = 2 + LPS(i+1,j-1)
+
+    WHY +2?
+    One character from the beginning
+    and one from the end are included.
+
+CASE 2: Characters don't match.
+
+    Try removing either endpoint.
+
+    LPS(i,j) = max(
+        LPS(i+1,j),
+        LPS(i,j-1)
+    )
+
+    WHY MAX?
+    We want the longest palindrome.
+
+DP STATE:
+dp[i][j] = LPS length in substring s[i...j].
+*/
+
+
+
+//3rd Approach : (using rev of string as string 2 , and finding LCS of string and string 2 gives LCP --- correct logic)
+
+//LPS(s) = LCS(s, rev(s))

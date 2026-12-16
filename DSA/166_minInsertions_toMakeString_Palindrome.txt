@@ -1,0 +1,121 @@
+//1st approach : My approach  -- natural extension of LSP 
+
+class Solution {
+    public int minInsertions(String s) {
+        int dp[][]=new int[s.length()][s.length()];
+        for(int row[]: dp){
+            Arrays.fill(row, -1);
+        }
+        return steps(new StringBuilder(s), 0, s.length()-1, dp);   
+    }
+
+    public int steps(StringBuilder s, int i, int j, int dp[][]){
+        if(i>j) return 0;
+
+        if(dp[i][j]!=-1) return dp[i][j];
+
+        if(s.charAt(i)==s.charAt(j)) return 0+steps(s, i+1, j-1, dp);
+        else return dp[i][j]=Math.min(1+steps(s, i, j-1, dp), 1+steps(s, i+1, j, dp));
+        //Math.min(insertAtEnd, insertAtStart)    
+        
+        //(farzi operations and all-- just understand hota to kya hota -- implementing)
+
+
+    }
+}
+
+
+
+
+/*
+PROBLEM: Minimum Insertions to Make String Palindrome
+APPROACH: Recursion + Memoization
+
+GOAL:
+Find minimum insertions needed to make the entire string
+a palindrome.
+
+STATE:
+steps(i,j) =
+Minimum insertions required to make substring s[i...j]
+a palindrome.
+
+START:
+i = 0
+j = n-1
+
+BASE CASE:
+if(i >= j) return 0;
+
+WHY?
+Empty substring and single character are already palindromes.
+
+DECISIONS:
+
+1. IF END CHARACTERS MATCH:
+
+   if(s.charAt(i) == s.charAt(j))
+
+   No insertion required.
+
+   steps(i,j) = steps(i+1,j-1)
+
+   WHY?
+   Both endpoints already match.
+   Move inward.
+
+2. IF END CHARACTERS DON'T MATCH:
+
+   We have two choices:
+
+   A. Insert a copy of s[i] at the END.
+
+      Cost = 1 + steps(i+1,j)
+   B. Insert a copy of s[j] at the START.
+
+
+      Cost = 1 + steps(i,j-1)
+
+   Answer = min(A,B)
+
+   WHY?
+   Either insertion makes the outer characters match.
+   Choose the option requiring fewer total insertions.
+
+DP:
+dp[i][j] stores minimum insertions for substring s[i...j].
+
+MEMOIZATION:
+If dp[i][j] != -1, return stored answer.
+
+RECURRENCE:
+
+If s[i] == s[j]:
+    dp[i][j] = steps(i+1,j-1)
+
+Otherwise:
+    dp[i][j] = 1 + min(
+        steps(i+1,j),
+        steps(i,j-1)
+    )
+
+TIME: O(n*n)
+SPACE: O(n*n) + recursion stack.
+
+RELATION:
+Minimum Insertions = n - LPS(s)
+*/
+
+
+ 
+
+
+
+//2nd Approach : Connection with LPS - a useful shortcut
+
+
+//Minimum insertions = n-LPS length (Longest Palindromic Subsequence)
+
+//-- Because the longest palindromic subsequence already gives us the maximum number of original characters we can keep in a palindrome.
+
+//-- Every other character must be matched by inserting a corresponding character.

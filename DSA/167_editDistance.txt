@@ -1,0 +1,127 @@
+class Solution {
+    public int minDistance(String word1, String word2) {
+        //like, if i move i,j from last of word 1 and word2 and keeps on comparing
+        //if characters matches, just movi i,j backwards
+        //i have 3 possible operations to do at every unmacthed string occurence (either remove, replace, or insertd
+
+        //after insert = (i, j-1) ,,, after remove = (i-1, j) ,,, after replace = (i-1, j-1)
+        //(farzi operations and all-- just understand hota to kya hota -- implementing)
+        int m=word1.length(), n=word2.length();
+        int dp[][]=new int[m][n];
+        for(int row[]:dp){
+            Arrays.fill(row, -1);
+        }
+        return edit(m-1, n-1, new StringBuilder(word1), new StringBuilder(word2), dp);
+    }
+
+    public int edit(int i, int j, StringBuilder s1, StringBuilder s2, int dp[][]){
+        if(i<0) return j+1; //insert remaining chars of s2
+        if(j<0) return i+1; //remove extra chars of s1
+
+        if(dp[i][j]!=-1) return dp[i][j];
+
+        if(s1.charAt(i)==s2.charAt(j))  return dp[i][j]=edit(i-1, j-1, s1, s2, dp);
+        
+        int replace=1+edit(i-1, j-1, s1, s2, dp);
+        int remove=1+edit(i-1, j, s1, s2, dp);
+        int insert=1+edit(i, j-1, s1, s2, dp);
+
+        return dp[i][j]=Math.min(replace, Math.min(remove, insert));
+    }
+}
+
+
+
+
+/*
+PROBLEM: Edit Distance (LeetCode 72)
+APPROACH: Recursion + Memoization (Top-Down DP)
+
+GOAL:
+Convert word1 into word2 using minimum operations.
+
+ALLOWED OPERATIONS:
+1. Insert
+2. Delete
+3. Replace
+
+STATE:
+edit(i,j) =
+Minimum operations required to convert
+word1[0...i] into word2[0...j].
+
+START:
+i = m-1
+j = n-1
+
+BASE CASES:
+
+1. if(i < 0) return j+1;
+
+   word1 is exhausted.
+   Insert all remaining characters of word2.
+
+2. if(j < 0) return i+1;
+
+   word2 is exhausted.
+   Delete all remaining characters of word1.
+
+DECISIONS:
+
+1. IF CHARACTERS MATCH:
+
+   if(word1[i] == word2[j])
+
+   No operation needed.
+
+   edit(i,j) = edit(i-1,j-1)
+
+   WHY?
+   Both characters are already correct.
+   Move both pointers backwards.
+
+2. IF CHARACTERS DON'T MATCH:
+
+   A. REPLACE:
+      Replace word1[i] with word2[j].
+
+      Cost = 1 + edit(i-1,j-1)
+
+      WHY?
+      Both current characters are handled.
+
+   B. DELETE:
+      Delete word1[i].
+
+      Cost = 1 + edit(i-1,j)
+
+      WHY?
+      Only word1 loses a character.
+
+   C. INSERT:
+      Insert word2[j] into word1.
+
+      Cost = 1 + edit(i,j-1)
+
+      WHY?
+      Target character is handled,
+      but word1[i] is still waiting.
+
+   Answer = min(replace, delete, insert)
+
+DP:
+dp[i][j] stores minimum operations for
+converting word1[0...i] into word2[0...j].
+
+MEMOIZATION:
+If dp[i][j] != -1:
+    Return previously calculated answer.
+
+Otherwise:
+    Calculate and store the answer.
+
+TIME COMPLEXITY: O(m*n)
+DP SPACE: O(m*n)
+RECURSION STACK: O(m+n)
+*/
+
