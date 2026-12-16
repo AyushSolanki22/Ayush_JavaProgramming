@@ -824,3 +824,25 @@ gfg - 01_knapsack (3 approaches), unbounded Knapsack
 @11 Dec 
 Completed 1 hr of DP 02
 Done 1 on leetcode - target Sum (3 approaches), Done 1 of leetcode - longest common subsequence
+
+
+@12 Dec
+0  (Freshers')
+Posted 1 on leetcode - longest common subsequence
+
+@13 Dec
+0 (Homecoming')
+Posted 1 on leetcode - Clone Graph 
+
+@14 Dec 
+0  (water issue)
+Reposted 1 on leetcode - Regular Expression Matching 
+
+@15 Dec 
+0  (lack of good will)
+Reposted 1 on leetcode - 3 sum 
+
+
+@16 Dec 
+Completed 1 hr of DP 01
+Done 2 on leetcode - longestPalindromeSubsequence, minimum Insertions to make string Palindrome,,,,,,,,, Done 1 of leetcode - edit distance

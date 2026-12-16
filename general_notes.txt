@@ -394,7 +394,10 @@ Recursion Identification, Tower of Hanoi program
 161. countSquareSubmatrices_withall1s
 162. coinChange
 163. targetSum
-164. longestCommonSubsequence
+164. longestCommonSubsequence 
+165. longestPalindromeSubsequence
+166. minInsertions_toMakeString_Palindrome
+167. editDistances
 
 
 
