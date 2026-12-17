@@ -226,6 +226,8 @@
 #25_DynamicProgramming
 1. dp1
 2. fibonacci_recursion
+3. houseRobber
+4. printLongestCommonSubsequence
 
 ##DSA (LeetCode)
 

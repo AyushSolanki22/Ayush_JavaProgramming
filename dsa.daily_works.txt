@@ -839,10 +839,15 @@ Posted 1 on leetcode - Clone Graph
 Reposted 1 on leetcode - Regular Expression Matching 
 
 @15 Dec 
-0  (lack of good will)
+0  (lack of will to do so)
 Reposted 1 on leetcode - 3 sum 
 
 
 @16 Dec 
-Completed 1 hr of DP 01
-Done 2 on leetcode - longestPalindromeSubsequence, minimum Insertions to make string Palindrome,,,,,,,,, Done 1 of leetcode - edit distance
+Completed 1 hr of DP 02
+Done 2 on leetcode - longestPalindromeSubsequence, minimum Insertions to make string Palindrome,,,,,,,,, Done 1 of leetcode - edit distance (memorisation approach)
+
+@17 Dec 
+Finished DP 02 (1 hr 22 mins')
+Done 1 on leetcode - longest common subsequence (tabulation approach , tabulation 2nd approach : using n+1 rows, n+1 cols)
+gfg - shortestCommonSupersequence (variation wrt leetcode)
