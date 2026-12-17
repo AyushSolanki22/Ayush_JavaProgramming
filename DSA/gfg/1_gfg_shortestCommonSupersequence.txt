@@ -1,0 +1,28 @@
+class Solution {
+    public int shortestSupersequence(String s1, String s2) {
+        return s1.length()+s2.length()-longestCommonSubsequence(s1, s2);
+    }
+    
+    public int longestCommonSubsequence(String text1, String text2) {
+        int m=text1.length(); // Store the length of the first string.
+        int n=text2.length(); // Store the length of the second string.
+
+        int[][] dp=new int[m + 1][n + 1]; // Extra row and column represent empty prefixes.
+
+        // Row 0 and column 0 are already initialized to 0 by Java.
+        // This is because LCS with an empty string is always 0.
+
+        for (int i=1; i<=m; i++) { // Start from 1 because row 0 represents an empty prefix.
+            for (int j=1; j<=n; j++) { // Start from 1 because column 0 represents an empty prefix.
+
+                if (text1.charAt(i-1)==text2.charAt(j-1)) { //Compare the current characters; DP indexes are shifted by one.
+                    dp[i][j] = 1+dp[i-1][j-1]; //Matching characters contribute 1, so use the previous diagonal answer.
+                } else { //If the current characters don't match, we have two possibilities.
+                    dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]); // Ignore one character from either string and keep the longer LCS.
+                }
+            }
+        }
+
+        return dp[m][n]; // The last cell contains the LCS of both complete strings.
+    }
+}

@@ -1,3 +1,5 @@
+//1st approach : Memorization
+
 class Solution {
     public int minDistance(String word1, String word2) {
         //like, if i move i,j from last of word 1 and word2 and keeps on comparing
@@ -124,4 +126,11 @@ TIME COMPLEXITY: O(m*n)
 DP SPACE: O(m*n)
 RECURSION STACK: O(m+n)
 */
+
+
+
+
+
+
+//2nd approach : Tabulation
 

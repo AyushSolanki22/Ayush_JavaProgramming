@@ -1,3 +1,5 @@
+//1st approach : Memorisation
+
 class Solution {
     public int longestCommonSubsequence(String text1, String text2) {  //LCS
         //we will take i,j at last of both strings,,,,, at every point of time, we will see at i,j or move to 2 cases (move i to i-1, keeping j same && move j to j-1, keeping i the same)
@@ -101,3 +103,172 @@ IMPORTANT:
 Matching -> move BOTH pointers.
 Not matching -> explore BOTH choices and take MAX.
 */
+
+
+
+
+
+
+
+//2nd approach : Tabulation
+
+//Key Intuition = Instead of asking recursion to calculate smaller LCS problems whenever needed, we calculate all smaller problems first and use their answers to build bigger problems.
+
+
+class Solution {  
+    public int longestCommonSubsequence(String text1, String text2) {
+        int m=text1.length(), n=text2.length();
+        int dp[][]=new int[m][n];
+        
+        for(int i=0; i<m; ++i){
+            for(int j=0; j<n; ++j){
+                int x=(i>=1 && j>=1) ? dp[i-1][j-1] : 0;
+                int y=(i-1>=0) ? dp[i-1][j] : 0;
+                int z=(j-1>=0) ? dp[i][j-1] : 0;
+                //if (i<0 || j<0) => lCS(i,j)=0
+
+                if(text1.charAt(i)==text2.charAt(j)) dp[i][j]=1+x;
+                else dp[i][j]=Math.max(y,z);
+            }
+        }
+
+        return dp[m-1][n-1];    //similar to LCS(m-1, n-1)
+        //another possible approach --- using extra row like as used in tabulation approach for 0/1 knapsack
+    }
+}
+
+
+
+
+
+/*
+PROBLEM: Longest Common Subsequence
+APPROACH: Bottom-Up DP (Tabulation)
+
+GOAL:
+Find the length of the longest subsequence common to both strings.
+
+STATE:
+dp[i][j] = LCS length between:
+text1[0...i] and text2[0...j].
+
+TRAVERSAL:
+i = 0 to m-1
+j = 0 to n-1
+
+WHY THIS ORDER?
+Each cell depends on:
+1. Diagonal: dp[i-1][j-1]
+2. Above:   dp[i-1][j]
+3. Left:    dp[i][j-1]
+
+All these states must be calculated first.
+
+TRANSITIONS:
+
+1. IF CHARACTERS MATCH:
+   dp[i][j] = 1 + dp[i-1][j-1]
+
+   WHY?
+   Both current characters contribute one
+   common character. Move diagonally.
+
+2. IF CHARACTERS DON'T MATCH:
+   dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+   WHY?
+   Either ignore current character of text1
+   or ignore current character of text2.
+   Take the better result.
+
+BASE CASE:
+Out-of-boundary states have value 0.
+
+ANSWER:
+dp[m-1][n-1]
+
+TIME: O(m*n)
+SPACE: O(m*n)
+*/
+
+
+
+
+
+
+//3rd Approach : Tabulation (using m+1 rows, n+1 cols) 
+
+
+
+class Solution {
+    public int longestCommonSubsequence(String text1, String text2) {
+        int m=text1.length(); // Store the length of the first string.
+        int n=text2.length(); // Store the length of the second string.
+
+        int[][] dp=new int[m + 1][n + 1]; // Extra row and column represent empty prefixes.
+
+        // Row 0 and column 0 are already initialized to 0 by Java.
+        // This is because LCS with an empty string is always 0.
+
+        for (int i=1; i<=m; i++) { // Start from 1 because row 0 represents an empty prefix.
+            for (int j=1; j<=n; j++) { // Start from 1 because column 0 represents an empty prefix.
+
+                if (text1.charAt(i-1)==text2.charAt(j-1)) { //Compare the current characters; DP indexes are shifted by one.
+                    dp[i][j] = 1+dp[i-1][j-1]; //Matching characters contribute 1, so use the previous diagonal answer.
+                } else { //If the current characters don't match, we have two possibilities.
+                    dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]); // Ignore one character from either string and keep the longer LCS.
+                }
+            }
+        }
+
+        return dp[m][n]; // The last cell contains the LCS of both complete strings.
+    }
+}
+
+
+
+
+// STATE:
+// dp[i][j] represents the LCS length between the first i characters of text1
+// and the first j characters of text2.
+
+// WHY EXTRA ROW AND COLUMN?
+// Row 0 represents an empty prefix of text1.
+// Column 0 represents an empty prefix of text2.
+// LCS of any string with an empty string is 0.
+
+// START:
+// Start i and j from 1 because index 0 represents an empty prefix.
+// Actual characters are accessed using text1.charAt(i-1) and text2.charAt(j-1).
+
+// CASE 1: CHARACTERS MATCH
+// If text1.charAt(i-1) == text2.charAt(j-1):
+// Both characters contribute one common character to the subsequence.
+// So, add 1 to the LCS of the previous prefixes.
+// dp[i][j] = 1 + dp[i-1][j-1];
+
+// WHY DIAGONAL?
+// We have used both current characters, so move to the previous prefix of both strings.
+
+// CASE 2: CHARACTERS DON'T MATCH
+// We cannot include both current characters together.
+// Option 1: Ignore the current character of text1.
+// Option 2: Ignore the current character of text2.
+// Take whichever option gives the longer common subsequence.
+// dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]);
+
+// WHY ABOVE AND LEFT?
+// Above: Remove one character from text1, keep text2's prefix unchanged.
+// Left: Remove one character from text2, keep text1's prefix unchanged.
+
+// TRAVERSAL:
+// Move row by row, left to right.
+// Each cell depends on its diagonal, above and left cells.
+// These cells are already calculated because of our traversal order.
+
+// ANSWER:
+// dp[m][n] stores the LCS length of both complete strings.
+
+// COMPLEXITY:
+// Time: O(m*n) because every cell is calculated once.
+// Space: O(m*n) for the DP table.
