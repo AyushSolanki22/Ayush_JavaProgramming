@@ -851,3 +851,7 @@ Done 2 on leetcode - longestPalindromeSubsequence, minimum Insertions to make st
 Finished DP 02 (1 hr 22 mins')
 Done 1 on leetcode - longest common subsequence (tabulation approach , tabulation 2nd approach : using n+1 rows, n+1 cols)
 gfg - shortestCommonSupersequence (variation wrt leetcode)
+
+@18 Dec 
+Done shortest common subsequence code,,, Completed 36 mins' of DP 02 
+Done 2 on leetcode - shortestCommonSupersequence, Longest Increasing subsequence,,, Posted 1 on leetcode - edit distance

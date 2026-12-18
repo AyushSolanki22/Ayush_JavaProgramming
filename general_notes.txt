@@ -400,6 +400,10 @@ Recursion Identification, Tower of Hanoi program
 165. longestPalindromeSubsequence
 166. minInsertions_toMakeString_Palindrome
 167. editDistances
+168. shortestCommonSupersequence
+169. longestIncreasingSubsequence
+
+
 
 
 
