@@ -1,0 +1,86 @@
+class Solution {
+    public int lengthOfLIS(int[] nums) {
+        int n = nums.length; // Store the length of the array.
+
+        int[][] dp = new int[n][n + 1]; // Store answers for every combination of i and prevIndex.
+
+        for (int[] row : dp) { // Traverse every row of the DP table.
+            Arrays.fill(row, -1); // -1 means this state has not been calculated yet.
+        }
+
+        return helper(0, -1, nums, dp); // Start from index 0 with no previously selected element (-1 as prevIdx being passed).
+    }
+
+    public int helper(int i, int prevIndex, int[] nums, int[][] dp) {
+        if (i >= nums.length) return 0; // No elements remain, so no more LIS elements can be selected.
+
+        if (dp[i][prevIndex + 1] != -1) return dp[i][prevIndex + 1]; // Return the previously calculated answer for this state.
+
+        int take = 0; // Initially assume we do not take the current element.
+
+        if (prevIndex == -1 || nums[i] > nums[prevIndex]) { // Take the current element only if it is greater than the previous selected element.
+            take = 1 + helper(i + 1, i, nums, dp); // Include current element and update prevIndex to i.
+        }
+
+        int skip = helper(i + 1, prevIndex, nums, dp); // Skip current element and keep the previous selected index unchanged.
+
+        return dp[i][prevIndex + 1] = Math.max(take, skip); // Store and return the maximum LIS length from both choices.
+    }
+}
+
+
+
+
+
+// PROBLEM:
+// Find the length of the longest strictly increasing subsequence.
+
+// GOAL:
+// At every index, decide whether to include or exclude the current element.
+
+// STATE:
+// helper(i, prevIndex) = maximum LIS length possible from index i onwards,
+// considering that the previously selected element is at prevIndex.
+
+// WHY prevIndex?
+// We need to know the previously selected element to check whether nums[i] can be included.
+// Using its index instead of its value makes it easier to create a DP array.
+
+// START:
+// i = 0, because we start considering elements from the beginning.
+// prevIndex = -1, because initially no element has been selected.
+
+// BASE CASE:
+// if(i >= nums.length) return 0;
+// WHY? We have considered all elements, so no more elements can be added.
+
+// DECISION 1: TAKE
+// We can take nums[i] if prevIndex == -1 or nums[i] > nums[prevIndex].
+// WHY? The selected elements must be strictly increasing.
+// take = 1 + helper(i+1, i);
+// WHY? Include the current element, increase the LIS length by 1,
+// and update prevIndex to i because nums[i] is now the previously selected element.
+
+// DECISION 2: SKIP
+// skip = helper(i+1, prevIndex);
+// WHY? Ignore the current element and keep the previous selected element unchanged.
+
+// FINAL ANSWER:
+// return max(take, skip);
+// WHY? We want the maximum length among the take and skip possibilities.
+
+// MEMOIZATION:
+// dp[i][prevIndex+1] stores the answer for the state helper(i, prevIndex).
+// WHY +1? prevIndex can be -1, but Java array indexes cannot be negative.
+// dp[i][prevIndex+1] != -1 means this state has already been calculated.
+// Reuse its stored answer instead of exploring the same recursion again.
+
+// DP DIMENSIONS:
+// int dp[n][n+1];
+// i ranges from 0 to n-1.
+// prevIndex ranges from -1 to n-1.
+
+// COMPLEXITY:
+// TIME: O(n²) because there are O(n²) possible states.
+// DP SPACE: O(n²).
+// RECURSION STACK: O(n).

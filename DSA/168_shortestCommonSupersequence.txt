@@ -1,0 +1,123 @@
+ class Solution {
+    public String shortestCommonSupersequence(String str1, String str2) {
+        String lcs=findLCS(str1, str2);
+        
+        int i=0, j=0, k=0; 
+        StringBuilder ans=new StringBuilder("");
+        while(i<str1.length() && j<str2.length()){
+            if(k>=lcs.length()) break;
+            if(str1.charAt(i)==lcs.charAt(k) && str2.charAt(j)==lcs.charAt(k)){
+                ans.append(lcs.charAt(k++));
+                i++;  j++;
+            }
+            else if(str1.charAt(i)!=lcs.charAt(k)) ans.append(str1.charAt(i++));
+            else  ans.append(str2.charAt(j++));
+        }
+        while(i<str1.length()){
+            ans.append(str1.charAt(i++));
+        }
+        while(j<str2.length()){
+            ans.append(str2.charAt(j++));
+        }
+
+        return ans.toString();
+    }
+
+    public static String findLCS(String text1, String text2) { // Build and return one longest common subsequence.
+        int m=text1.length(); // Store the length of the first string.
+        int n=text2.length(); // Store the length of the second string.
+
+        int[][] dp = new int[m+1][n+1]; // Extra row and column represent empty prefixes.
+
+        for (int i=1; i<=m; i++) { // Process prefixes of text1 from shortest to longest.
+            for (int j=1; j<=n; j++) { // Process prefixes of text2 from shortest to longest.
+                if (text1.charAt(i-1) == text2.charAt(j-1)) { // Check whether the current characters match.
+                    dp[i][j] = 1+dp[i-1][j-1]; // Include the matching character and use the previous diagonal answer.
+                } else { // If the current characters differ, one of them must be skipped.
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]); // Keep the larger LCS obtained by skipping either character.
+                }
+            }
+        }
+
+        StringBuilder lcs = new StringBuilder(); // Store the LCS characters while backtracking through the table.
+        int i=m; // Start backtracking from the bottom-right cell.
+        int j=n; // Start backtracking from the bottom-right cell.
+
+        while (i>0 && j>0) { // Continue until one prefix becomes empty.
+            if (text1.charAt(i-1) == text2.charAt(j-1)) { // A matching pair must belong to an LCS for this state.
+                lcs.append(text1.charAt(i-1)); // Add the matching character; backtracking collects characters in reverse order.
+                i--; // Move diagonally up by consuming one character from text1.
+                j--; // Move diagonally left by consuming one character from text2.
+            } else if (dp[i-1][j] > dp[i][j-1]) { // Check whether the cell above has a strictly larger LCS value.
+                i--; // Move up because skipping the current text1 character preserves the better answer.
+            } else { // The left cell is at least as good, including when both choices are tied.
+                j--; // Move left because skipping the current text2 character preserves an optimal answer.
+            }
+        }
+
+        return lcs.reverse().toString(); // Reverse the collected characters to restore their original order.
+    }
+
+    
+}
+
+
+
+
+
+
+/*
+PROBLEM: Shortest Common Supersequence
+APPROACH: LCS + Three Pointer Traversal
+
+GOAL:
+Construct the shortest string that contains both input strings as subsequences.
+
+STEP 1: FIND LCS
+// First calculate the Longest Common Subsequence of both strings.
+// LCS contains the characters common to both strings in their original order.
+// These common characters need to be included only once in the SCS.
+
+STEP 2: INITIALIZE POINTERS
+// i = 0 represents the current position in str1.
+// j = 0 represents the current position in str2.
+// k = 0 represents the current position in the LCS.
+// ans stores the resulting Shortest Common Supersequence.
+
+STEP 3: TRAVERSE BOTH STRINGS
+// Continue while both strings have remaining characters.
+// If the LCS is exhausted, stop the merging process because no more common characters need to be synchronized.
+
+// CASE 1: BOTH CHARACTERS MATCH THE CURRENT LCS CHARACTER
+// If str1[i] == lcs[k] AND str2[j] == lcs[k]:
+// Both strings have reached the same common character.
+// Append this character only once because it is already present in both strings.
+// Move i, j and k forward because all three characters have been processed.
+
+// CASE 2: str1[i] IS NOT THE CURRENT LCS CHARACTER
+// Append str1[i] to ans because it must be included separately.
+// Move i forward because this character has been processed.
+// Do not move k because we haven't reached the next common character yet.
+
+// CASE 3: OTHERWISE
+// str1[i] is already the next common LCS character.
+// Therefore, append str2[j] to reach that common character in str2.
+// Move j forward because this character has been processed.
+// Keep k unchanged because the common character has not yet been added.
+
+// STEP 4: APPEND REMAINING CHARACTERS
+// If str1 still has remaining characters, append all of them.
+// If str2 still has remaining characters, append all of them.
+// This ensures that both complete strings are included in the answer.
+
+// FINAL ANSWER
+// Return ans because it contains both strings as subsequences
+// while including every common LCS character only once.
+
+// COMPLEXITY
+// LCS TABULATION: O(m*n).
+// LCS RECONSTRUCTION: O(m+n).
+// SCS CONSTRUCTION: O(m+n).
+// TOTAL TIME: O(m*n).
+// SPACE: O(m*n) for the DP table, plus O(m+n) for LCS and answer.
+*/
